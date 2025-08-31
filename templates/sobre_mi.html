@@ -1,0 +1,27 @@
+    <nav>
+        <a href={% url "inicio" %}>Inicio</a>
+        <a href={% url 'sobre_mi' %}>Sobre mí</a>
+        <a href={% url "crear_celular" %}>Crear Celular</a>
+        <a href={% url "listado_de_celular" %}>Listado de Celulares</a>
+        
+        {% if request.user.is_authenticated %}
+            <a href={% url "perfil" %}>{{request.user.username}}</a>
+            <form action={% url "cerrar_sesion" %} method="POST">
+                {% csrf_token %}
+                <input type="submit" value="Cerrar Sesion">
+            </form>
+        {% else %}
+            <a href={% url "iniciar_sesion" %}>Iniciar Sesion</a>
+            <a href={% url "registro" %}>Registrarse</a>
+        {% endif %}
+    </nav>
+    
+
+<h1>Sobre mí</h1>
+<p>Hola, soy victor! 
+    un gusto.</p>
+<p>Tengo 28 años, soy muy fan de complicarme la vida, este proyecto originalmente 
+    contaba con 3 modelos, aviones, tarjetas graficas y celurales
+    pero al complicarme muchisimo y quedarme sin tiempo, tuve que simplificarlo,
+     que no quede duda que de todas formas terminare la version de 3!.</p>
+<p>Espero poder seguir complicandome la vida programando, Gracias por todo!!</p>

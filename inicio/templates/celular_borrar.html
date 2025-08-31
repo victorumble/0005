@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block texto_h1 %} Borrar Celular{% endblock texto_h1 %}
+
+{% block contenido %}
+
+<form action="" method="POST">
+    {% csrf_token %}
+    
+    <p>
+        Desea eliminar el celular {{celular}}??
+    </p>
+    
+    <input type="submit" value="Confirmar"> 
+     <a href={% url 'listado_de_celular' %}>Volver al listado</a>
+
+</form>
+
+{% endblock contenido %}

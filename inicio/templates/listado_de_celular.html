@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block texto_h1 %} Listado de Celular{% endblock texto_h1 %}
+
+{% block contenido %}
+
+<form action="" method="GET">
+    
+    {{formulario}}
+    
+    <input type="submit" value="Buscar">
+</form>
+
+{% if celular_buscadas %}
+    <ul>
+        {% for celular in celular_buscadas %}
+            <li>
+                {{celular}}
+                <strong>Precio: ${{ celular.precio|default:"No definido" }}</strong>
+                <br>
+                <a href={% url "celular_detalle" celular.id %}>Detalle</a>
+                <a href={% url "celular_borrar" celular.id %}>Borrar</a>
+                <a href={% url "celular_actualizar" celular.id %}>Actualizar</a>
+                <a href={% url "editar_precio" celular.id %}>Cambiar Precio</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay datos.</p>
+{% endif %}
+
+{% endblock contenido %}

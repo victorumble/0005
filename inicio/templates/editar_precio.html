@@ -1,0 +1,11 @@
+
+<h1>Cambiar Precio - {{ celular.marca }} {{ celular.modelo }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Precio actual: ${{ celular.precio|default:"No definido" }}</label><br>
+    <input type="number" name="precio" value="{{ celular.precio }}" min="0" required>
+    <button type="submit">Actualizar Precio</button>
+</form>
+
+<a href={% url 'listado_de_celular' %}>Volver al listado</a>
